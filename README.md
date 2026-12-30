@@ -9,7 +9,7 @@ Die Bridge bindet von Haus aus nur an `127.0.0.1`. Dieser Container leitet per `
 
 ## Features
 
-- Offizielles Proton-`.deb` auf `debian:trixie-slim` (`linux/amd64`)
+- Offizielles Proton-`.deb` aus den [GitHub-Releases](https://github.com/ProtonMail/proton-bridge/releases) auf `debian:trixie-slim` (`linux/amd64`)
 - Lauscht auf `0.0.0.0` (SMTP `2025`, IMAP `2143`)
 - Läuft ohne root (UID/GID `99:100`, passend zu Unraid `nobody:users`)
 - **Automatische Updates:** Eine neue Bridge-Version wird alle 6 Stunden erkannt, danach folgen Version-Bump, Git-Tag, GitHub-Release und Image-Build
@@ -89,7 +89,7 @@ Die Bridge ist über `0.0.0.0` für alle Geräte im Netzwerk erreichbar, geschü
 
 | Workflow | Trigger | Aufgabe |
 |---|---|---|
-| [`check-release.yml`](.github/workflows/check-release.yml) | alle 6 Stunden | Vergleicht das neueste Release von [ProtonMail/proton-bridge](https://github.com/ProtonMail/proton-bridge) mit `VERSION`; bei neuer Version: Bump, Tag, Release, Build anstoßen |
+| [`check-release.yml`](.github/workflows/check-release.yml) | alle 6 Stunden | Vergleicht das neueste Release von [ProtonMail/proton-bridge](https://github.com/ProtonMail/proton-bridge) mit `VERSION`; bei neuer Version mit `.deb` im Release: Bump, Tag, Release, Build anstoßen |
 | [`build.yml`](.github/workflows/build.yml) | Push, montags, manuell | Baut und pusht das Image nach GHCR (ohne Cache, mit frischem Base-Image) |
 
 ## Lizenz

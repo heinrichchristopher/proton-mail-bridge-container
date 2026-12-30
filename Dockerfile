@@ -21,7 +21,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends \
         ca-certificates curl gnupg pass socat tini procps; \
     curl -fsSL -o /tmp/bridge.deb \
-        "https://proton.me/download/bridge/protonmail-bridge_${BRIDGE_VERSION}-1_${TARGETARCH}.deb"; \
+        "https://github.com/ProtonMail/proton-bridge/releases/download/v${BRIDGE_VERSION}/protonmail-bridge_${BRIDGE_VERSION}-1_${TARGETARCH}.deb"; \
     apt-get install -y --no-install-recommends /tmp/bridge.deb; \
     rm -f /tmp/bridge.deb; \
     apt-get purge -y curl; apt-get autoremove -y; \
